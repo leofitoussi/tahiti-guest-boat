@@ -19,7 +19,9 @@ for(const english of [false,true]) {
   assert.equal(Object.keys(p.answers).length,9);
   assert.equal(n.country,'France');
   assert.equal(n.dates,'Du 4 au 11 décembre 2027');
-  assert.equal(n.guests,'2 personnes');
+  assert.equal(n.guests,'2 pax');
+  assert.equal(n.guestsHtml,'2 pax');
+  assert.match(n.text,/Équipage : 2 pax/);
   assert.equal(n.version,english?'Anglaise':'Française');
   assert.match(n.submittedAt,/5 décembre 2026/);
   assert.match(n.submittedAt,/22:30/);
@@ -39,6 +41,9 @@ const unsafe=fixture(false);unsafe.data.fields[8].value='https://other.example/'
 assert.equal(buildResendPayload(unsafe).notificationV1.version,'Non renseigné');
 const empty=buildResendPayload({data:{fields:[]}}).notificationV1;
 assert.equal(empty.country,'Non renseigné');assert.equal(empty.version,'Non renseigné');
+assert.equal(empty.guests,'Non renseigné');
+const solo=fixture(false);solo.data.fields[6].options[0].text='1';
+assert.equal(buildResendPayload(solo).notificationV1.guests,'1 pax');
 
 const contract=JSON.parse(await readFile(new URL('../emails/tally-notification/contract.json',import.meta.url),'utf8'));
 const sample=buildResendPayload(fixture(false));

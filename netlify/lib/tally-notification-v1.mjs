@@ -41,7 +41,7 @@ export function buildNotificationV1(payload, originPageUrl) {
   const message = take((field,label) => field.type === 'TEXTAREA' || /message/.test(label));
   const compact = /^\d{4}-\d{2}-\d{2}$/.test(start) && start.slice(0,7) === end.slice(0,7) && frenchDate(start) !== start && frenchDate(end) !== end;
   const dates = start !== missing && end !== missing ? `Du ${compact ? Number(start.slice(8)) : frenchDate(start)} au ${frenchDate(end)}` : `Début : ${frenchDate(start)} — Fin : ${frenchDate(end)}`;
-  const guestCount = /^\d+$/.test(guests) ? `${guests} ${guests === '1' ? 'personne' : 'personnes'}` : guests;
+  const guestCount = /^\d+$/.test(guests) ? `${guests} pax` : guests;
   let origin = 'Page non renseignée', version = missing;
   try {
     const url = new URL(originPageUrl);

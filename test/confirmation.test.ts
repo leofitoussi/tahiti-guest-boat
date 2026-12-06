@@ -13,4 +13,20 @@ describe('confirmation personalization', () => {
 
     expect(formatConfirmationFirstName(firstName)).toBe('Marie');
   });
+
+  it.each(['?prenom=%40Pr%C3%A9nom', '?firstName=%40First+name', '?firstName=%7B%7BFirst+name%7D%7D'])('uses the generic heading for an unresolved form mention: %s', (search) => {
+    expect(formatConfirmationFirstName(getConfirmationFirstName(search))).toBe('');
+  });
+
+  it('uses a valid French name when the English parameter contains an unresolved mention', () => {
+    expect(formatConfirmationFirstName(getConfirmationFirstName('?firstName=%40First+name&prenom=marie'))).toBe('Marie');
+  });
+
+  it.each(['Élodie', 'Anne-Marie', 'O’Connor', '李'])('preserves real names: %s', (name) => {
+    expect(formatConfirmationFirstName(getConfirmationFirstName(`?firstName=${encodeURIComponent(name)}`))).toBe(name);
+  });
+
+  it('keeps a generic heading when no name is available', () => {
+    expect(formatConfirmationFirstName(getConfirmationFirstName(''))).toBe('');
+  });
 });

@@ -1,0 +1,85 @@
+{
+  "steps": [
+    {
+      "key": "trigger",
+      "type": "trigger",
+      "config": {
+        "eventName": "tally_webhook"
+      },
+      "next": "send_email"
+    },
+    {
+      "key": "send_email",
+      "type": "send_email",
+      "config": {
+        "from": "Tahiti Guest Boat <leads@tahitiguestboat.com>",
+        "template": {
+          "id": "6475a4c4-c5be-4f58-88e0-0e7241d2545c",
+          "variables": {
+            "FORM_NAME": {
+              "var": "event.formName"
+            },
+            "ANSWERS_TEXT": {
+              "var": "event.answersText"
+            },
+            "SUBMISSION_ID": {
+              "var": "event.submissionId"
+            },
+            "ORIGIN_PAGE_URL": {
+              "var": "event.originPageUrl"
+            },
+            "RESPONDENT_FIRST_NAME": {
+              "var": "event.respondentFirstName"
+            },
+            "SUBMISSION_PREVIEW_URL": {
+              "var": "event.submissionPreviewUrl"
+            },
+            "CONTACT_NAME_HTML": {
+              "var": "event.notificationV1.nameHtml"
+            },
+            "CONTACT_EMAIL_HTML": {
+              "var": "event.notificationV1.emailHtml"
+            },
+            "CONTACT_PHONE_HTML": {
+              "var": "event.notificationV1.phoneHtml"
+            },
+            "COUNTRY_HTML": {
+              "var": "event.notificationV1.countryHtml"
+            },
+            "STAY_DATES_HTML": {
+              "var": "event.notificationV1.datesHtml"
+            },
+            "GUESTS_HTML": {
+              "var": "event.notificationV1.guestsHtml"
+            },
+            "MESSAGE_HTML": {
+              "var": "event.notificationV1.messageHtml"
+            },
+            "OTHER_ANSWERS_HTML": {
+              "var": "event.notificationV1.otherHtml"
+            },
+            "SITE_VERSION_HTML": {
+              "var": "event.notificationV1.versionHtml"
+            },
+            "ORIGIN_PAGE_HTML": {
+              "var": "event.notificationV1.originHtml"
+            },
+            "SUBMITTED_AT_HTML": {
+              "var": "event.notificationV1.submittedAtHtml"
+            },
+            "FORM_NAME_HTML": {
+              "var": "event.notificationV1.formNameHtml"
+            },
+            "SUBMISSION_ID_HTML": {
+              "var": "event.notificationV1.submissionIdHtml"
+            },
+            "DETAILS_TEXT": {
+              "var": "event.notificationV1.text"
+            }
+          }
+        }
+      },
+      "next": null
+    }
+  ]
+}

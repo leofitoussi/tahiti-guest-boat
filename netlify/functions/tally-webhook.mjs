@@ -1,4 +1,5 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
+import { buildNotificationV1 } from '../lib/tally-notification-v1.mjs';
 
 const RESEND_EVENTS_URL = 'https://api.resend.com/events/send';
 const DEFAULT_EVENT_NAME = 'tally_webhook';
@@ -122,6 +123,7 @@ export function buildResendPayload(payload, options = {}) {
     .join('\n');
 
   return {
+    notificationV1: buildNotificationV1(payload, originPageUrl),
     tallyEventId: payload.eventId ?? null,
     formId: payload.data?.formId ?? null,
     formName: payload.data?.formName ?? null,
